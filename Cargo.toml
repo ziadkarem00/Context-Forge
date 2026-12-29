@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/context-forge-core",
+    "crates/context-forge-cli",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Context Forge Contributors"]
+repository = "https://github.com/ziadkarem00/Context-Forge"
+rust-version = "1.92"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3

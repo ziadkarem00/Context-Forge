@@ -1,0 +1,23 @@
+[package]
+name = "context-forge-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Reusable offline core engine for Context Forge: safe scanning, ignore rules, redaction, budgeting, Git integration, and context bundle export."
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+regex = "1.13.2"
+encoding_rs = "0.8.44"
+globset = "0.4.21"
+rayon = "1.12.0"
+sha2 = "0.11.3"
+hex = "0.4.3"
+tiktoken-rs = "0.12.1"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std", "serde"] }
+dirs = "7.0.0"
+
+[dev-dependencies]
+tempfile = "3.27.0"

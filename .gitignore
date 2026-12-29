@@ -1,0 +1,27 @@
+# Build artifacts
+/target/
+/dist/
+/node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp
+*.log
+*.tmp
+.env
+.env.*
+*.pem
+*.key
+
+# Release candidate binaries (reproducible via CI/build scripts; keep docs/checksums tracked separately if desired)
+/release/
+
+# Local test output
+coverage/

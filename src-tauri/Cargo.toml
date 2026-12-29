@@ -1,0 +1,22 @@
+[package]
+name = "context-forge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Context Forge — Offline Rust-powered AI context bundler desktop app."
+
+[lib]
+name = "context_forge_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-clipboard-manager = "2.5.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "sync"] }
+context-forge-core = { path = "../crates/context-forge-core" }
