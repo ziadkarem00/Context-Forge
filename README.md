@@ -122,6 +122,18 @@ Measured in release mode (`cargo run --release -p context-forge-core --example b
 
 *Benchmarks are indicative measurements on synthetic repos; real-world performance depends on storage speed, file sizes, and regex/tokenizer choice.*
 
+### Measure the downloadable CLI
+
+Run with Python 3.10+ and the [v0.1.0 command-line executable](https://github.com/ziadkarem00/Context-Forge/releases/tag/v0.1.0) from the repository root.
+
+```powershell
+python benchmarks/scan.py .\context-forge-cli.exe
+```
+
+The [script](benchmarks/scan.py) generates 100 Rust files (3,180 bytes) outside Git, discards one warm-up and checks the eligible count and byte total on every scan. Wall time includes process startup, scanning, JSON serialization and pipe transfer. Fixture creation and JSON parsing are excluded.
+
+**28.98 ms median** across 11 scans on Windows 10 build 19045, i7-6500U, Python 3.12.10. Sample variance was **3,958.38 ms²**. One 237.68 ms run accounts for much of the spread and is retained in the [raw measurements and binary hash](benchmarks/windows.txt). This small warm workload is sensitive to background activity. Compare separately from the in-process benchmark above.
+
 ## Build from Source
 
 ```powershell
